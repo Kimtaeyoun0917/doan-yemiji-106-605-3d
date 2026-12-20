@@ -393,10 +393,10 @@
   }
 
   var MAT = {
-    ext: std(0xe7dfd1, { roughness: 0.94 }),
-    int: std(0xf3efe6, { roughness: 0.96 }),
-    extX: std(0xe7dfd1, { transparent: true, opacity: 0.14, depthWrite: false, roughness: 0.94 }),
-    intX: std(0xf3efe6, { transparent: true, opacity: 0.14, depthWrite: false, roughness: 0.96 }),
+    ext: std(0xddd4c2, { roughness: 0.94 }),
+    int: std(0xece7da, { roughness: 0.96 }),
+    extX: std(0xddd4c2, { transparent: true, opacity: 0.14, depthWrite: false, roughness: 0.94 }),
+    intX: std(0xece7da, { transparent: true, opacity: 0.14, depthWrite: false, roughness: 0.96 }),
     frame: std(0xf7f7f5, { roughness: 0.6 }),
     doorWood: std(0xcaa16d, { roughness: 0.75 }),
     glass: new THREE.MeshStandardMaterial({ color: 0x8fc6e6, transparent: true, opacity: 0.36, roughness: 0.08, metalness: 0.05, depthWrite: false, side: THREE.DoubleSide }),
@@ -452,15 +452,13 @@
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(w, h);
     this.renderer.outputEncoding = THREE.sRGBEncoding;
-    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    this.renderer.toneMappingExposure = 1.08;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.setClearColor(0xb9cfe3, 1);
+    this.renderer.setClearColor(0xa9c3da, 1);
     stage.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.Fog(0xb9cfe3, 48, 90);
+    this.scene.fog = new THREE.Fog(0xa9c3da, 48, 90);
 
     this.camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 200);
     this.camera.position.set(11, 12, 13);
@@ -521,9 +519,9 @@
 
   Home3D.prototype._lights = function () {
     var scene = this.scene;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a98f, 1.05));
-    scene.add(new THREE.AmbientLight(0xffffff, 0.18));
-    var sun = new THREE.DirectionalLight(0xfff2df, 1.45);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a98f, 0.60));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.12));
+    var sun = new THREE.DirectionalLight(0xfff2df, 0.86);
     sun.position.set(9, 17, 11);
     sun.castShadow = true;
     sun.shadow.mapSize.width = 1024;
@@ -542,7 +540,7 @@
 
   Home3D.prototype._ground = function () {
     var geo = new THREE.PlaneGeometry(90, 90);
-    var mat = new THREE.MeshStandardMaterial({ color: 0xa8bccf, roughness: 1 });
+    var mat = new THREE.MeshStandardMaterial({ color: 0x6e8399, roughness: 1 });
     var g = new THREE.Mesh(geo, mat);
     g.rotation.x = -Math.PI / 2;
     g.position.y = -0.145;
