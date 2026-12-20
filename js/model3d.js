@@ -357,7 +357,7 @@
     tex.anisotropy = 4;
     var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
     var sp = new THREE.Sprite(mat);
-    sp.scale.set(2.15, 1.075, 1);
+    sp.scale.set(1.72, 0.86, 1);
     sp.renderOrder = 20;
     return sp;
   }
@@ -377,7 +377,7 @@
     tex.anisotropy = 4;
     var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
     var sp = new THREE.Sprite(mat);
-    sp.scale.set(0.86, 0.43, 1);
+    sp.scale.set(0.74, 0.37, 1);
     sp.renderOrder = 18;
     return sp;
   }
@@ -464,7 +464,7 @@
     this.camera.position.set(11, 12, 13);
 
     this.root = new THREE.Group();
-    this.root.position.set(-CX / 1000, 0, -CZ / 1000);
+    /* 자식들이 이미 wx()/wz()로 중심 기준 좌표에 놓이므로 root는 원점 */
     this.scene.add(this.root);
 
     this.lowerGroups = [];
@@ -1315,7 +1315,7 @@
       pos = new THREE.Vector3(target.x, dist, target.z + 0.002);
     } else {
       var defs = {
-        iso:      { target: [0.35, 0.0, 0.3],   dir: [0.50, 0.68, 0.62], dist: 21.5 },
+        iso:      { target: [0.35, 0.0, 0.3],   dir: [0.50, 0.68, 0.62], dist: 18.8 },
         living:   { target: [0.3, 0.55, -0.7],  dir: [0.30, 0.55, 0.78], dist: 9.6 },
         bed1:     { target: [5.75, 0.5, 1.5],   dir: [-0.42, 0.66, 0.62], dist: 8.6 },
         bed2:     { target: [-3.78, 0.45, -2.3], dir: [0.58, 0.66, 0.48], dist: 7.2 },
@@ -1327,7 +1327,7 @@
       var dd = d.dist;
       if (name === 'iso') {
         /* 화면 비율에 맞춰 거리 보정 (모바일 세로 화면에서도 전체가 보이게) */
-        var base = this._fitDist(18.6, 13.4);
+        var base = this._fitDist(17.4, 12.6);
         dd = Math.max(d.dist, base);
       }
       pos = target.clone().add(dir.multiplyScalar(dd));
@@ -1340,20 +1340,21 @@
   Home3D.prototype.setPreset = function (name, instant) {
     var v = this._presetView(name);
     this.currentPreset = name;
+    /* 화면 위쪽 벡터: 탑뷰는 북쪽(-Z)이 위로 */
+    var upGoal = new THREE.Vector3(0, v.top ? 0 : 1, v.top ? -1 : 0);
     if (instant) {
-      this.camera.up.set(v.top ? 0 : 0, v.top ? 0 : 1, v.top ? -1 : 0);
+      this.camera.up.copy(upGoal);
       this.camera.position.copy(v.pos);
       this.controls.target.copy(v.target);
       this.controls.update();
       this.tween = null;
       return;
     }
-    /* 화면 위쪽 벡터: 탑뷰는 북쪽(-Z)이 위로 */
-    this.camera.up.set(0, v.top ? 0 : 1, v.top ? -1 : 0);
     this.tween = {
       t: 0, dur: 0.75,
       p0: this.camera.position.clone(), p1: v.pos,
-      t0: this.controls.target.clone(), t1: v.target
+      t0: this.controls.target.clone(), t1: v.target,
+      u0: this.camera.up.clone(), u1: upGoal
     };
   };
 
@@ -1385,7 +1386,11 @@
       var e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
       this.camera.position.lerpVectors(tw.p0, tw.p1, e);
       this.controls.target.lerpVectors(tw.t0, tw.t1, e);
-      if (k >= 1) this.tween = null;
+      if (tw.u1) this.camera.up.lerpVectors(tw.u0, tw.u1, e).normalize();
+      if (k >= 1) {
+        if (tw.u1) this.camera.up.copy(tw.u1);
+        this.tween = null;
+      }
     }
     this.controls.update();
     this.renderer.render(this.scene, this.camera);
