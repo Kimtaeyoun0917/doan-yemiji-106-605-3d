@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>도안 예미지 106동 605호 · 3D 집 모델</title>
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231e2b3a'/%3E%3Cpath d='M5 16L16 7l11 9v9H5z' fill='%23d9a05b'/%3E%3Crect x='13' y='18' width='6' height='7' fill='%231e2b3a'/%3E%3C/svg%3E">
+
+<!-- PWA -->
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/icon-192.png">
+<meta name="theme-color" content="#1e2b3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="106동 605호">
+<meta name="application-name" content="106동 605호">
+<meta name="description" content="대전 서구 도안북로 125 예미지 106동 605호(116.58B3㎡ 확장형) 3D 집 모델·가구 배치 PWA. 가구 배치와 메모는 이 브라우저에만 저장됩니다.">
+
+<link rel="stylesheet" href="./styles.css?v=1.0.0">
+<script>
+  /* 진단용: 콘솔 에러를 window.__errors 에 모읍니다 (검증용, 화면에는 영향 없음) */
+  window.__errors = [];
+  window.addEventListener('error', function (e) { window.__errors.push('error: ' + (e.message || e.error || e)); });
+  window.addEventListener('unhandledrejection', function (e) { window.__errors.push('rejection: ' + String(e.reason)); });
+  (function () {
+    var orig = console.error;
+    console.error = function () {
+      try { window.__errors.push('console.error: ' + Array.prototype.map.call(arguments, String).join(' ')); } catch (x) {}
+      return orig.apply(console, arguments);
+    };
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <div class="logo" aria-hidden="true">🏠</div>
+    <div class="brand-text">
+      <h1>도안 예미지 106동 605호 · 3D 집 모델</h1>
+      <p>대전 서구 도안북로 125 · 확장형 116.58B3㎡ (전용 84.82㎡)</p>
+    </div>
+  </div>
+
+  <div class="top-actions">
+    <button id="btn-install" class="btn btn-install" title="앱으로 설치">📲 앱 설치</button>
+    <div class="menu-wrap">
+      <button id="btn-backup" class="btn" aria-haspopup="true" aria-expanded="false">💾 백업 ▾</button>
+      <div id="backup-menu" class="menu hidden" role="menu">
+        <button role="menuitem" data-act="export-json">⬇️ JSON 내보내기</button>
+        <button role="menuitem" data-act="import-json">⬆️ JSON 불러오기</button>
+        <hr>
+        <button role="menuitem" data-act="reset" class="danger-text">↺ 가구·메모 초기화</button>
+      </div>
+    </div>
+    <input type="file" id="file-import" accept=".json,application/json" hidden>
+  </div>
+</header>
+
+<main class="main">
+  <!-- 3D 스테이지 -->
+  <section id="stage-wrap" class="stage-wrap" aria-label="3D 집 모델">
+    <div id="stage" class="stage"></div>
+
+    <div class="overlay overlay-tl">
+      <div class="ctrl-group" role="group" aria-label="벽체 높이 모드">
+        <button class="chip mode active" data-wmode="full">풀 높이</button>
+        <button class="chip mode" data-wmode="half">반높이</button>
+        <button class="chip mode" data-wmode="xray">투시</button>
+      </div>
+      <div class="ctrl-group" role="group" aria-label="표시 항목">
+        <button class="chip toggle active" data-toggle="dims" aria-pressed="true">📏 치수선</button>
+        <button class="chip toggle active" data-toggle="labels" aria-pressed="true">🏷 방 라벨</button>
+      </div>
+    </div>
+
+    <div class="hint">드래그: 회전 · 휠/핀치: 확대 · 오른쪽 드래그/두 손가락: 이동<br>가구를 끌어 옮기고, 빈 바닥을 누르면 선택 해제</div>
+
+    <div class="overlay overlay-bl">
+      <div class="ctrl-group cams" role="group" aria-label="카메라 시점">
+        <button class="chip cam active" data-preset="iso">등각(전체)</button>
+        <button class="chip cam" data-preset="top">탑뷰(2D 평면)</button>
+        <button class="chip cam" data-preset="living">거실·주방</button>
+        <button class="chip cam" data-preset="bed1">안방</button>
+        <button class="chip cam" data-preset="bed2">작은방</button>
+        <button class="chip cam" data-preset="bed3">침실 3</button>
+      </div>
+    </div>
+
+    <div id="stage-fallback" class="stage-fallback hidden"></div>
+  </section>
+
+  <!-- 사이드 패널 -->
+  <aside id="sidebar" class="sidebar" aria-label="가구·메모">
+    <div class="sidebar-tabs" role="tablist" aria-label="패널 전환">
+      <button id="stab-goods" class="stab active" role="tab" aria-selected="true" data-tab="goods">🛋️ 가구 배치</button>
+      <button id="stab-notes" class="stab" role="tab" aria-selected="false" data-tab="notes">📝 방별 메모</button>
+    </div>
+
+    <!-- 가구 탭 -->
+    <section id="pane-goods" class="pane" role="tabpanel">
+      <div class="pane-sec">
+        <h3>가구 추가 <span class="unit-note">누르면 현재 화면 중심에 놓입니다</span></h3>
+        <div id="preset-grid" class="preset-grid"></div>
+        <button id="btn-sample" class="btn-ghost small">✨ 예시 배치 채우기</button>
+      </div>
+
+      <div class="pane-sec" id="sel-card">
+        <h3>선택한 가구</h3>
+        <div id="sel-empty" class="empty-note">3D 화면에서 가구를 클릭하거나 위에서 추가하면 <br>여기에서 위치·회전·크기를 바꿀 수 있습니다.</div>
+        <div id="sel-editor" class="hidden">
+          <div class="sel-head">
+            <b id="sel-name">—</b>
+            <span id="sel-coord" class="muted"></span>
+          </div>
+          <div class="grid2">
+            <label class="fld">가로 W (mm)
+              <input id="f-w" type="number" inputmode="numeric" step="10" min="100" max="6000">
+            </label>
+            <label class="fld">세로 D (mm)
+              <input id="f-d" type="number" inputmode="numeric" step="10" min="100" max="6000">
+            </label>
+          </div>
+
+          <label class="fld slider-fld">X 위치 <span id="f-x-val" class="val">0 mm</span>
+            <input id="f-x" type="range" min="-500" max="15330" step="10">
+          </label>
+          <label class="fld slider-fld">Z 위치 <span id="f-z-val" class="val">0 mm</span>
+            <input id="f-z" type="range" min="100" max="10400" step="10">
+          </label>
+
+          <div class="rot-row">
+            <span class="rot-label">회전 <b id="f-rot-val">0°</b></span>
+            <div class="rot-btns">
+              <button class="btn-dark" data-rot="-90" title="시계 반대 90°">↺ 90°</button>
+              <button class="btn-dark" data-rot="-15">↺ 15°</button>
+              <button class="btn-dark" data-rot="15">↻ 15°</button>
+              <button class="btn-dark" data-rot="90" title="시계 90°">↻ 90°</button>
+            </div>
+          </div>
+
+          <div class="sel-actions">
+            <button id="f-dup" class="btn-dark">⧉ 복제</button>
+            <button id="f-del" class="btn-dark danger">🗑 삭제</button>
+          </div>
+          <p class="mini-help">💡 드래그로 바닥 이동 · 방향키 이동(Shift = 250mm씩) · Q/E 회전 · Del 삭제</p>
+        </div>
+      </div>
+
+      <div class="pane-sec">
+        <h3>도움말</h3>
+        <ul class="tips">
+          <li>배치한 가구는 자동으로 이 브라우저(<code>localStorage</code>)에 저장됩니다.</li>
+          <li>다른 기기로 옮길 때는 <b>💾 백업 → JSON 내보내기</b> 후 그 파일을 불러오세요.</li>
+          <li>치수선: <span class="lg lg-chain">주황</span> 도면 외곽 치수 체인 · <span class="lg lg-room">파랑</span> 방 치수 (단위 mm)</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 메모 탭 -->
+    <section id="pane-notes" class="pane hidden" role="tabpanel">
+      <div class="pane-sec">
+        <h3>방별 메모 <span class="unit-note">내용은 이 브라우저에만 저장됩니다</span></h3>
+        <div id="notes-list" class="notes-list"></div>
+      </div>
+    </section>
+  </aside>
+</main>
+
+<div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
+<div id="toast" class="toast hidden" aria-live="polite"></div>
+
+<script src="./vendor/three.min.js"></script>
+<script src="./vendor/OrbitControls.js"></script>
+<script src="./js/model3d.js?v=1.0.0"></script>
+<script src="./js/app.js?v=1.0.0"></script>
+</body>
+</html>
