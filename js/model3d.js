@@ -471,6 +471,7 @@
     this.upperGroups = [];
     this.wallMeshes = [];
     this.doorUpper = [];
+    this.columnUpper = [];
 
     this._lights();
     this._ground();
@@ -801,10 +802,18 @@
     var b3 = C(g, 0.05, 0.008, wx(5470), CH + 0.062, wz(2580), MAT.black, 20);
     var b4 = C(g, 0.05, 0.008, wx(5470), CH + 0.062, wz(2870), MAT.black, 20);
 
-    /* 샤프트 박스 (주방 좌상 구석) */
-    B(g, 0.645, H, 0.6, wx(5532.5), H / 2, wz(300), MAT.int);
-    /* 덕트 샤프트 (부부욕실 왼쪽) */
-    B(g, 0.45, H, m(4850 - 2500), wx(9865), H / 2, wz(3675), MAT.int);
+    /* 샤프트 박스 (주방 좌상 구석) · 덕트 샤프트 (부부욕실 왼쪽)
+       벽과 같이 반높이에서 잘리고 투시 모드에서 반투명이 되도록 두 토막으로 만든다 */
+    var self = this;
+    function column(w, d, cx, cz) {
+      var lo = B(g, w, SPLIT, d, cx, SPLIT / 2, cz, MAT.int);
+      var hi = B(g, w, H - SPLIT, d, cx, (SPLIT + H) / 2, cz, MAT.int);
+      lo.userData.mtype = 'int'; hi.userData.mtype = 'int';
+      self.wallMeshes.push(lo); self.wallMeshes.push(hi);
+      self.columnUpper.push(hi);
+    }
+    column(0.645, 0.6, wx(5532.5), wz(300));
+    column(0.45, m(4850 - 2500), wx(9865), wz(3675));
 
     /* --- 공용욕실 (x 0..2010, z 2500..4850) --- */
     /* 욕조: 북벽 따라 x 100..1650, z 2550..3300 */
@@ -1290,6 +1299,7 @@
     var showUpper = (mode !== 'half');
     for (var j = 0; j < this.upperGroups.length; j++) this.upperGroups[j].visible = showUpper;
     for (var k = 0; k < this.doorUpper.length; k++) this.doorUpper[k].visible = showUpper;
+    for (var q = 0; q < this.columnUpper.length; q++) this.columnUpper[q].visible = showUpper;
   };
 
   Home3D.prototype.setShowDims = function (v) { this.dimGroup.visible = !!v; };
@@ -1315,11 +1325,11 @@
       pos = new THREE.Vector3(target.x, dist, target.z + 0.002);
     } else {
       var defs = {
-        iso:      { target: [0.3, 0.55, 0.35],  dir: [0.50, 0.68, 0.62], dist: 19.6 },
-        living:   { target: [0.0, 0.6, -0.8],   dir: [0.34, 0.72, 0.60], dist: 8.8 },
+        iso:      { target: [0.3, 0.3, 0.9],    dir: [0.50, 0.68, 0.62], dist: 20.9 },
+        living:   { target: [0.0, 0.5, -0.6],   dir: [0.34, 0.68, 0.65], dist: 10.4 },
         bed1:     { target: [5.75, 0.5, 1.5],   dir: [-0.42, 0.66, 0.62], dist: 8.4 },
-        bed2:     { target: [-3.78, 0.45, -2.3], dir: [0.58, 0.66, 0.48], dist: 7.0 },
-        bed3:     { target: [-3.15, 0.45, 3.10], dir: [0.58, 0.66, 0.48], dist: 7.4 }
+        bed2:     { target: [-3.78, 0.3, -2.3], dir: [0.30, 0.82, 0.48], dist: 8.0 },
+        bed3:     { target: [-3.15, 0.3, 3.10], dir: [0.34, 0.80, 0.50], dist: 8.2 }
       };
       var d = defs[name] || defs.iso;
       target = new THREE.Vector3(d.target[0], d.target[1], d.target[2]);
@@ -1327,7 +1337,7 @@
       var dd = d.dist;
       if (name === 'iso') {
         /* 화면 비율에 맞춰 거리 보정 (모바일 세로 화면에서도 전체가 보이게) */
-        var base = this._fitDist(17.8, 13.0);
+        var base = this._fitDist(17.8, 13.6);
         dd = Math.max(d.dist, base);
       }
       pos = target.clone().add(dir.multiplyScalar(dd));
