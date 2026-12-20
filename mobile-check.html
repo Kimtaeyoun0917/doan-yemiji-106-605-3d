@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>모바일 뷰포트 검증용 (임시)</title>
+<style>
+  body { margin: 0; background: #2b3440; display: flex; gap: 24px; padding: 16px; align-items: flex-start; font-family: sans-serif; }
+  .box { display: flex; flex-direction: column; gap: 6px; }
+  .cap { color: #fff; font-size: 13px; font-weight: 700; }
+  iframe { border: 0; background: #fff; border-radius: 18px; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+</style>
+</head>
+<body>
+  <div class="box"><div class="cap">390×844 (모바일 세로)</div><iframe src="./index.html?mobilecheck=390" width="390" height="844"></iframe></div>
+  <div class="box"><div class="cap">360×740 (안드로이드 소형)</div><iframe src="./index.html?mobilecheck=360" width="360" height="740" style="margin-top:52px"></iframe></div>
+</body>
+</html>
