@@ -1406,13 +1406,16 @@
     /* 라벨 스프라이트: 거리에 비례해 커지지 않게 화면 기준 일정 크기로 보정 */
     var tanH = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
     var camPos = this.camera.position;
+    var small = this.stage.clientWidth < 640;
+    var fRoom = small ? 0.034 : 0.050;
+    var fDim = small ? 0.023 : 0.032;
     var i, sp, hh, dd;
     if (this.labelGroup && this.labelGroup.visible) {
       for (i = 0; i < this.labelGroup.children.length; i++) {
         sp = this.labelGroup.children[i];
         if (!sp.isSprite) continue;
         dd = camPos.distanceTo(sp.position);
-        hh = 2 * dd * tanH * 0.050;
+        hh = 2 * dd * tanH * fRoom;
         sp.scale.set(hh * 2, hh, 1);
       }
     }
@@ -1421,7 +1424,7 @@
         sp = this.dimGroup.children[i];
         if (!sp.isSprite) continue;
         dd = camPos.distanceTo(sp.position);
-        hh = 2 * dd * tanH * 0.032;
+        hh = 2 * dd * tanH * fDim;
         sp.scale.set(hh * 2, hh, 1);
       }
     }
