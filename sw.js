@@ -8,7 +8,7 @@
  */
 'use strict';
 
-var VERSION = 'v1.0.6';
+var VERSION = 'v1.0.7';
 var CACHE_NAME = 'doan106605-' + VERSION;
 var OFFLINE_FALLBACK = './index.html';
 
