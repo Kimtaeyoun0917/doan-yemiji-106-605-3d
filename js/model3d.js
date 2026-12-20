@@ -355,7 +355,7 @@
     var tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = 4;
-    var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
+    var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
     var sp = new THREE.Sprite(mat);
     sp.scale.set(1.72, 0.86, 1);
     sp.renderOrder = 20;
@@ -375,7 +375,7 @@
     var tex = new THREE.CanvasTexture(c);
     tex.encoding = THREE.sRGBEncoding;
     tex.anisotropy = 4;
-    var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false });
+    var mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false, depthWrite: false, toneMapped: false });
     var sp = new THREE.Sprite(mat);
     sp.scale.set(0.74, 0.37, 1);
     sp.renderOrder = 18;
@@ -452,6 +452,8 @@
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     this.renderer.setSize(w, h);
     this.renderer.outputEncoding = THREE.sRGBEncoding;
+    this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    this.renderer.toneMappingExposure = 1.08;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     this.renderer.setClearColor(0xb9cfe3, 1);
@@ -519,9 +521,9 @@
 
   Home3D.prototype._lights = function () {
     var scene = this.scene;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a98f, 0.72));
-    scene.add(new THREE.AmbientLight(0xffffff, 0.16));
-    var sun = new THREE.DirectionalLight(0xfff2df, 1.18);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a98f, 1.05));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.18));
+    var sun = new THREE.DirectionalLight(0xfff2df, 1.45);
     sun.position.set(9, 17, 11);
     sun.castShadow = true;
     sun.shadow.mapSize.width = 1024;
@@ -540,7 +542,7 @@
 
   Home3D.prototype._ground = function () {
     var geo = new THREE.PlaneGeometry(90, 90);
-    var mat = new THREE.MeshStandardMaterial({ color: 0xccd6e0, roughness: 1 });
+    var mat = new THREE.MeshStandardMaterial({ color: 0xa8bccf, roughness: 1 });
     var g = new THREE.Mesh(geo, mat);
     g.rotation.x = -Math.PI / 2;
     g.position.y = -0.145;
@@ -1315,7 +1317,7 @@
       pos = new THREE.Vector3(target.x, dist, target.z + 0.002);
     } else {
       var defs = {
-        iso:      { target: [0.35, 0.0, 0.3],   dir: [0.50, 0.68, 0.62], dist: 18.8 },
+        iso:      { target: [0.3, 0.55, 0.35],  dir: [0.50, 0.68, 0.62], dist: 19.6 },
         living:   { target: [0.0, 0.6, -0.8],   dir: [0.34, 0.72, 0.60], dist: 8.8 },
         bed1:     { target: [5.75, 0.5, 1.5],   dir: [-0.42, 0.66, 0.62], dist: 8.4 },
         bed2:     { target: [-3.78, 0.45, -2.3], dir: [0.58, 0.66, 0.48], dist: 7.0 },
@@ -1327,7 +1329,7 @@
       var dd = d.dist;
       if (name === 'iso') {
         /* 화면 비율에 맞춰 거리 보정 (모바일 세로 화면에서도 전체가 보이게) */
-        var base = this._fitDist(17.4, 12.6);
+        var base = this._fitDist(17.8, 13.0);
         dd = Math.max(d.dist, base);
       }
       pos = target.clone().add(dir.multiplyScalar(dd));
