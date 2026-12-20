@@ -393,13 +393,13 @@
   }
 
   var MAT = {
-    ext: std(0xf1ece2, { roughness: 0.94 }),
-    int: std(0xfbfaf7, { roughness: 0.96 }),
-    extX: std(0xf1ece2, { transparent: true, opacity: 0.14, depthWrite: false, roughness: 0.94 }),
-    intX: std(0xfbfaf7, { transparent: true, opacity: 0.14, depthWrite: false, roughness: 0.96 }),
+    ext: std(0xe7dfd1, { roughness: 0.94 }),
+    int: std(0xf3efe6, { roughness: 0.96 }),
+    extX: std(0xe7dfd1, { transparent: true, opacity: 0.14, depthWrite: false, roughness: 0.94 }),
+    intX: std(0xf3efe6, { transparent: true, opacity: 0.14, depthWrite: false, roughness: 0.96 }),
     frame: std(0xf7f7f5, { roughness: 0.6 }),
     doorWood: std(0xcaa16d, { roughness: 0.75 }),
-    glass: new THREE.MeshStandardMaterial({ color: 0x9fd3ea, transparent: true, opacity: 0.30, roughness: 0.08, metalness: 0.05, depthWrite: false, side: THREE.DoubleSide }),
+    glass: new THREE.MeshStandardMaterial({ color: 0x8fc6e6, transparent: true, opacity: 0.36, roughness: 0.08, metalness: 0.05, depthWrite: false, side: THREE.DoubleSide }),
     glassRail: new THREE.MeshStandardMaterial({ color: 0xbfe3f2, transparent: true, opacity: 0.28, roughness: 0.06, metalness: 0.05, depthWrite: false, side: THREE.DoubleSide }),
     metal: std(0x9aa4b0, { roughness: 0.4, metalness: 0.55 }),
     counter: std(0xf3efe6, { roughness: 0.7 }),
@@ -454,11 +454,11 @@
     this.renderer.outputEncoding = THREE.sRGBEncoding;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    this.renderer.setClearColor(0xdce8f4, 1);
+    this.renderer.setClearColor(0xb9cfe3, 1);
     stage.appendChild(this.renderer.domElement);
 
     this.scene = new THREE.Scene();
-    this.scene.fog = new THREE.Fog(0xdce8f4, 42, 80);
+    this.scene.fog = new THREE.Fog(0xb9cfe3, 48, 90);
 
     this.camera = new THREE.PerspectiveCamera(42, w / h, 0.1, 200);
     this.camera.position.set(11, 12, 13);
@@ -519,9 +519,9 @@
 
   Home3D.prototype._lights = function () {
     var scene = this.scene;
-    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a98f, 0.98));
-    scene.add(new THREE.AmbientLight(0xffffff, 0.22));
-    var sun = new THREE.DirectionalLight(0xfff2df, 1.05);
+    scene.add(new THREE.HemisphereLight(0xffffff, 0xb9a98f, 0.72));
+    scene.add(new THREE.AmbientLight(0xffffff, 0.16));
+    var sun = new THREE.DirectionalLight(0xfff2df, 1.18);
     sun.position.set(9, 17, 11);
     sun.castShadow = true;
     sun.shadow.mapSize.width = 1024;
@@ -540,7 +540,7 @@
 
   Home3D.prototype._ground = function () {
     var geo = new THREE.PlaneGeometry(90, 90);
-    var mat = new THREE.MeshStandardMaterial({ color: 0xe6e9ee, roughness: 1 });
+    var mat = new THREE.MeshStandardMaterial({ color: 0xccd6e0, roughness: 1 });
     var g = new THREE.Mesh(geo, mat);
     g.rotation.x = -Math.PI / 2;
     g.position.y = -0.145;
@@ -553,7 +553,7 @@
     if (!this._canvases) {
       this._canvases = {
         wood: woodCanvas(),
-        bathtile: tileCanvas('#e7f2f5', '#c5d6dc', '#dcecef'),
+        bathtile: tileCanvas('#d7ebf1', '#a9c4cf', '#c9e1e9'),
         baltile: tileCanvas('#f6eedc', '#d9cfba', '#efe5d0'),
         checker: checkerCanvas(),
         gray: grayCanvas()
@@ -1309,17 +1309,17 @@
     var top = false, pos, target;
     if (name === 'top') {
       top = true;
-      target = new THREE.Vector3(0.55, 0, 0.1);
-      var needW = 17.2, needH = 12.2;
+      target = new THREE.Vector3(0.55, 0, 0.15);
+      var needW = 18.6, needH = 13.2;
       var dist = Math.max((needH / 2) / tanv, (needW / 2) / (tanv * aspect)) * 1.03;
       pos = new THREE.Vector3(target.x, dist, target.z + 0.002);
     } else {
       var defs = {
         iso:      { target: [0.35, 0.0, 0.3],   dir: [0.50, 0.68, 0.62], dist: 18.8 },
-        living:   { target: [0.3, 0.55, -0.7],  dir: [0.30, 0.55, 0.78], dist: 9.6 },
-        bed1:     { target: [5.75, 0.5, 1.5],   dir: [-0.42, 0.66, 0.62], dist: 8.6 },
-        bed2:     { target: [-3.78, 0.45, -2.3], dir: [0.58, 0.66, 0.48], dist: 7.2 },
-        bed3:     { target: [-3.15, 0.45, 3.10], dir: [0.58, 0.66, 0.48], dist: 7.6 }
+        living:   { target: [0.0, 0.6, -0.8],   dir: [0.34, 0.72, 0.60], dist: 8.8 },
+        bed1:     { target: [5.75, 0.5, 1.5],   dir: [-0.42, 0.66, 0.62], dist: 8.4 },
+        bed2:     { target: [-3.78, 0.45, -2.3], dir: [0.58, 0.66, 0.48], dist: 7.0 },
+        bed3:     { target: [-3.15, 0.45, 3.10], dir: [0.58, 0.66, 0.48], dist: 7.4 }
       };
       var d = defs[name] || defs.iso;
       target = new THREE.Vector3(d.target[0], d.target[1], d.target[2]);
@@ -1393,6 +1393,28 @@
       }
     }
     this.controls.update();
+    /* 라벨 스프라이트: 거리에 비례해 커지지 않게 화면 기준 일정 크기로 보정 */
+    var tanH = Math.tan(THREE.MathUtils.degToRad(this.camera.fov) / 2);
+    var camPos = this.camera.position;
+    var i, sp, hh, dd;
+    if (this.labelGroup && this.labelGroup.visible) {
+      for (i = 0; i < this.labelGroup.children.length; i++) {
+        sp = this.labelGroup.children[i];
+        if (!sp.isSprite) continue;
+        dd = camPos.distanceTo(sp.position);
+        hh = 2 * dd * tanH * 0.050;
+        sp.scale.set(hh * 2, hh, 1);
+      }
+    }
+    if (this.dimGroup && this.dimGroup.visible) {
+      for (i = 0; i < this.dimGroup.children.length; i++) {
+        sp = this.dimGroup.children[i];
+        if (!sp.isSprite) continue;
+        dd = camPos.distanceTo(sp.position);
+        hh = 2 * dd * tanH * 0.032;
+        sp.scale.set(hh * 2, hh, 1);
+      }
+    }
     this.renderer.render(this.scene, this.camera);
   };
 
